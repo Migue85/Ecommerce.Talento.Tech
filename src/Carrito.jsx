@@ -3,7 +3,7 @@ import { CartContext } from './CartContext.jsx';
 import { Link } from 'react-router-dom';
 
 export function Carrito() {
-    const { carrito } = useContext(CartContext);
+    const { carrito, vaciarCarrito, eliminarDelCarrito } = useContext(CartContext );
 
     if (carrito.length === 0) {
         return (
@@ -19,24 +19,28 @@ export function Carrito() {
     return (
         <div style={{ padding: '50px', maxWidth: '600px', margin: '0 auto' }}>
             <h2>🛒 Tu Carrito de Compras</h2>
-            
             <ul style={{ listStyle: 'none', padding: 0 }}>
-                {carrito.map((producto, index) => (
+                {carrito.map((producto, index, ) => (
                     <li key={index} style={{ borderBottom: '1px solid #ccc', padding: '15px 0', display: 'flex', justifyContent: 'space-between' }}>
                         <div>
-                            <strong>{producto.nombre}</strong> <br/>
+                            <button onClick={() => eliminarDelCarrito(producto.id)}>Eliminar</button>
+
+                            <strong>{producto.nombre}</strong> <br />
                             Cantidad: {producto.cantidad}
                         </div>
                         <div style={{ fontWeight: 'bold' }}>
                             ${producto.precio}
                         </div>
-                    </li>
+                    </li> 
                 ))}
             </ul>
 
             <div style={{ textAlign: 'right', marginTop: '20px' }}>
                 <button style={{ padding: '10px 20px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
                     Finalizar Compra
+                </button>
+                <button onClick={vaciarCarrito} style={{ padding: '10px 20px', backgroundColor: '#dc3545', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', marginLeft: '10px' }}>
+                    Vaciar Carrito
                 </button>
             </div>
         </div>
