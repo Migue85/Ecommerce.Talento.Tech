@@ -1,4 +1,4 @@
-E-commerce React + Firebase
+E-commerce React + Firebase + Talento Tech
 
 Aplicación de e-commerce desarrollada en React con gestión de carrito y autenticación mediante Context API y Firebase.
 
