@@ -5,9 +5,10 @@ export const CartContext = createContext();
 export function CartProvider({ children }) {
     const [carrito, setCarrito] = useState([]);
 
-    const addToCart = (producto, cantidad,) => {
+    const addToCart = (producto, cantidad = 1 ) => {
 
-        setCarrito([...carrito, { ...producto, cantidad }]);
+        const cantidadValida = Number(cantidad) || 1;
+        setCarrito([...carrito, { ...producto, cantidad: cantidadValida }]);
     };
 
     carrito.filter(producto => producto.id !== producto.id);

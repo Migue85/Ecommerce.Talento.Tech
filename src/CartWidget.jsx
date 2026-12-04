@@ -4,7 +4,8 @@ import { CartContext } from './CartContext.jsx';
 export function CartWidget() {
     const { carrito } = useContext(CartContext);
     
-    const totalProductos = carrito.reduce((acumulador, producto) => acumulador + producto.cantidad, 0);
+    const totalProductos = carrito.reduce((acumulador, producto) => acumulador + (Number(producto.cantidad) || 1),
+    0 );
 
     return (
         <span style={{ 
